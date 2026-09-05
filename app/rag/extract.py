@@ -26,9 +26,12 @@ def extract_text(filename: str, data: bytes) -> str:
 
 
 def _from_pdf(data: bytes) -> str:
-    import fitz  # PyMuPDF, lazy-imported
+    # Import the library under its own name. The legacy `fitz` alias prints a
+    # deprecation warning straight to stdout, which corrupts the machine-readable
+    # JSON report of the ingest CLI.
+    import pymupdf  # PyMuPDF, lazy-imported
 
-    with fitz.open(stream=data, filetype="pdf") as doc:
+    with pymupdf.open(stream=data, filetype="pdf") as doc:
         return "\n".join(page.get_text() for page in doc)
 
 
